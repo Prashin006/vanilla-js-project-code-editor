@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta
+      name="description"
+      content="Interactive web code editor supporting HTML, CSS, and JavaScript with live preview and simple validation tests inside the browser."
+    />
+    <link rel="stylesheet" href="./css/styles.css" />
+    <link rel="shortcut icon" href="./resources/logo.png" type="image/x-icon" />
+    <title>Code Editor by Prashin Enterprises</title>
+  </head>
+  <body>
+    <header>
+      <div class="container row">
+        <div class="brand">
+          <div class="logo"></div>
+          <h1 class="title">Code Editor - Live in browser - HTML CSS JS</h1>
+        </div>
+
+        <div class="row">
+          <button
+            type="button"
+            class="btn secondary"
+            id="saveBtn"
+            title="Save work locally"
+          >
+            <span>Save</span>
+          </button>
+          <button
+            type="button"
+            class="btn secondary"
+            id="loadBtn"
+            title="Load work from JSON file"
+          >
+            <span>Load</span>
+          </button>
+          <input
+            type="file"
+            name="openFile"
+            id="openFile"
+            accept="application/json"
+            hidden
+          />
+        </div>
+      </div>
+    </header>
+
+    <main>
+      <aside class="card panel stack">
+        <label for="assignment"><h2>Task | Assignment</h2></label>
+        <textarea
+          name="taskDescription"
+          id="assignment"
+          class="text"
+          placeholder="Write the task description"
+        ></textarea>
+
+        <div class="stack">
+          <label for="testArea"
+            >Validation tests (JavaScript only - Optional)</label
+          >
+          <textarea
+            class="text"
+            name="testArea"
+            id="testArea"
+            placeholder="Write simple tests to append after the code to check the solution."
+          ></textarea>
+        </div>
+
+        <div class="muted">
+          Tip: <span class="kbd">Ctrl / Cmd</span> +
+          <span class="kbd">S</span> to save,
+          <span class="kbd">Ctrl / Cmd</span> +
+          <span class="kbd">Enter</span> to run
+        </div>
+      </aside>
+
+      <section class="stack" id="web-only">
+        <div class="card panel stack" id="webEditors">
+          <div class="row">
+            <h2>HTML / CSS / JS</h2>
+            <div class="row">
+              <button type="button" class="btn ok" id="runWeb">Run</button>
+              <button type="button" class="btn secondary" id="openPreview">
+                Open preview in a new window
+              </button>
+            </div>
+          </div>
+          <!-- "role" & "aria-label" attributes are important for accessibility as they help people using assistive technologies like screen readers to access our web page & identify different sections in our page  -->
+          <!-- "aria" or "accessibility rich internet applications" are a set of attributes added to our HTML elements to add meaning / semantics that assistive technologies can infer from & help people using these technologies to access our web application -->
+
+          <div
+            class="tabs"
+            id="webTabs"
+            role="tablist"
+            aria-label="web editors"
+          >
+            <button
+              type="button"
+              class="tab active"
+              role="tab"
+              aria-selected="true"
+              tabindex="0"
+              data-pane="html"
+            >
+              HTML
+            </button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="-1"
+              data-pane="css"
+            >
+              CSS
+            </button>
+            <button
+              type="button"
+              class="tab"
+              role="tab"
+              aria-selected="false"
+              tabindex="2"
+              data-pane="js"
+            >
+              JavaScript
+            </button>
+          </div>
+
+          <div class="editor-wrap" data-pane="html">
+            <div id="ed_html" class="editor"></div>
+          </div>
+
+          <div class="editor-wrap" data-pane="css" hidden>
+            <div id="ed_css" class="editor"></div>
+          </div>
+
+          <div class="editor-wrap" data-pane="js" hidden>
+            <div id="ed_js" class="editor"></div>
+          </div>
+
+          <div class="stack">
+            <h3>Preview</h3>
+            <!-- "iframe" HTML element embeds or displays content from another window into the current webpage
+             "sandbox" attribute is used to provide iframe element with what is allowed & what is not allowed to be displayed
+             "allow-modals" allows to display modals like alert etc.  -->
+            <iframe
+              class="preview"
+              id="preview"
+              sandbox="allow-scripts allow-same-origin allow-modals allow-forms"
+            ></iframe>
+          </div>
+        </div>
+      </section>
+
+      <aside class="card panel stack">
+        <h2>Output</h2>
+        <!-- "aria-live" attribute specifies that the content within this element will be updated live without reloading the page or without user interaction -->
+        <div id="output" class="out" aria-live="polite"></div>
+        <div class="row">
+          <button type="button" class="btn warn" id="runTests">
+            Run with tests
+          </button>
+          <button id="clearOut" type="button" class="btn secondary err">
+            Clear logs
+          </button>
+        </div>
+        <h3>Notes</h3>
+        <ul class="muted">
+          <li class="label">
+            Everything runs inside the browser in a sandbox.
+          </li>
+          <li class="label">
+            You can save the work as a JSON file and restore it.
+          </li>
+        </ul>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      &copy; <span id="current-year"></span> Prashin Tech & Innovation - All
+      rights reserved.
+    </footer>
+    <!-- <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.js" integrity="sha512-T2otaV2NuxAJAOCoj8ijyy+eAAadZlpvdLmakrIGVFbBkthgIFqLTXd+T8Z+S+kf4V7Ib5+6f6r4D4IdS9Ey4A==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/ace/1.43.3/ace.js"></script>
+    <script src="./scripts/index.js" defer></script>
+  </body>
+</html>
