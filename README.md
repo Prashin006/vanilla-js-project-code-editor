@@ -1,5 +1,7 @@
 # ⚡ Lightweight Browser Code Editor
 
+Access the Code Editor Live [here](https://prashin-tech-n-innovation-code-editor.netlify.app/)
+
 This project is a **lightweight, browser-based code editor designed to run entirely on a single HTML page, requiring no downloads, accounts, setup, or servers.**
 
 The editor is built for simplicity, speed, and modern web standards, featuring a responsive, keyboard-friendly interface and robust accessibility features.
